@@ -382,11 +382,15 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
     if (next >= 3) {
       setRevealed(true)
       setFeedback({ ok: false, text: `正确答案：${word}` })
+      if (!requeued.has(word)) {
+        setRequeued(previous => new Set(previous).add(word))
+        setQueue(previous => [...previous, word])
+      }
       return
     }
     setFeedback({ ok: false, text: next === 1 ? '还不对，再想想。' : '再试一次，或者用提示。' })
     inputRef.current?.focus()
-  }, [word, revealed, draft, attempts, hint, finish])
+  }, [word, revealed, draft, attempts, hint, finish, requeued, setQueue, setRequeued])
 
   const nextHint = useCallback(() => {
     if (!word || revealed) return

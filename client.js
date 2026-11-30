@@ -346,11 +346,15 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
     if (next >= 3) {
       setRevealed(true);
       setFeedback({ ok: false, text: `\u6B63\u786E\u7B54\u6848\uFF1A${word}` });
+      if (!requeued.has(word)) {
+        setRequeued((previous) => new Set(previous).add(word));
+        setQueue((previous) => [...previous, word]);
+      }
       return;
     }
     setFeedback({ ok: false, text: next === 1 ? "\u8FD8\u4E0D\u5BF9\uFF0C\u518D\u60F3\u60F3\u3002" : "\u518D\u8BD5\u4E00\u6B21\uFF0C\u6216\u8005\u7528\u63D0\u793A\u3002" });
     inputRef.current?.focus();
-  }, [word, revealed, draft, attempts, hint, finish]);
+  }, [word, revealed, draft, attempts, hint, finish, requeued, setQueue, setRequeued]);
   const nextHint = (0, import_react.useCallback)(() => {
     if (!word || revealed) return;
     const level = Math.min(3, hint + 1);
