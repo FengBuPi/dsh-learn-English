@@ -821,13 +821,19 @@ export function Page() {
     setRequeued(new Set())
   }, [state?.dayKey, state?.today?.total])
 
+  // Land on the step the day still needs, once per day, without yanking the
+  // tab back when the learner switches around on purpose.
+  const landedRef = useRef(null)
   useEffect(() => {
-    if (!state) return
-    const readLeft = state.today.entries.filter(entry => !entry.recognised).length
-    const spellLeft = state.today.entries.filter(entry => !entry.spelled && !entry.recognitionOnly).length
-    if (readLeft === 0 && spellLeft > 0) setTab('spell')
-    else if (readLeft === 0 && spellLeft === 0 && state.today.entries.length > 0) setTab('write')
-  }, [state?.today?.doneCount])
+    if (!state || landedRef.current === state.dayKey) return
+    landedRef.current = state.dayKey
+    const entries = state.today.entries
+    const readLeft = entries.filter(entry => !entry.recognised).length
+    const spellLeft = entries.filter(entry => !entry.spelled && !entry.recognitionOnly).length
+    if (readLeft > 0) setTab('read')
+    else if (spellLeft > 0) setTab('spell')
+    else if (entries.length > 0) setTab('write')
+  }, [state])
 
   const applyState = useCallback(next => {
     if (next) setState(next)

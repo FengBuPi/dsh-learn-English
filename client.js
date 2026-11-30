@@ -540,13 +540,17 @@ function Page() {
     setIndex(0);
     setRequeued(/* @__PURE__ */ new Set());
   }, [state?.dayKey, state?.today?.total]);
+  const landedRef = (0, import_react.useRef)(null);
   (0, import_react.useEffect)(() => {
-    if (!state) return;
-    const readLeft2 = state.today.entries.filter((entry) => !entry.recognised).length;
-    const spellLeft2 = state.today.entries.filter((entry) => !entry.spelled && !entry.recognitionOnly).length;
-    if (readLeft2 === 0 && spellLeft2 > 0) setTab("spell");
-    else if (readLeft2 === 0 && spellLeft2 === 0 && state.today.entries.length > 0) setTab("write");
-  }, [state?.today?.doneCount]);
+    if (!state || landedRef.current === state.dayKey) return;
+    landedRef.current = state.dayKey;
+    const entries2 = state.today.entries;
+    const readLeft2 = entries2.filter((entry) => !entry.recognised).length;
+    const spellLeft2 = entries2.filter((entry) => !entry.spelled && !entry.recognitionOnly).length;
+    if (readLeft2 > 0) setTab("read");
+    else if (spellLeft2 > 0) setTab("spell");
+    else if (entries2.length > 0) setTab("write");
+  }, [state]);
   const applyState = (0, import_react.useCallback)((next) => {
     if (next) setState(next);
     return next;
