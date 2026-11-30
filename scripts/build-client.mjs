@@ -4,11 +4,19 @@
 // esbuild is a build-time tool that lives in `.cache/tools`; DSH itself never
 // needs it, so it is not a package dependency.
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const esbuild = fileURLToPath(new URL('../.cache/tools/node_modules/.bin/esbuild', import.meta.url))
+// Prefer the scratch toolchain this repo's development used, then a local or
+// global install, so a fresh clone only needs `npm i -g esbuild`.
+const esbuild =
+  [
+    '../.cache/tools/node_modules/.bin/esbuild',
+    '../node_modules/.bin/esbuild',
+  ]
+    .map(path => fileURLToPath(new URL(path, import.meta.url)))
+    .find(candidate => existsSync(candidate)) ?? 'esbuild'
 
 mkdirSync(`${root}build`, { recursive: true })
 execFileSync(

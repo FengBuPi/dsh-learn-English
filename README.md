@@ -32,9 +32,11 @@ The package is a DSH bundle — install the folder with DSH's plugin manager, th
 ## Development · 开发
 
 ```bash
-node scripts/build-client.mjs   # src/client/index.jsx -> client.js
+node scripts/build-client.mjs   # src/client/index.jsx -> client.js (needs esbuild)
 node scripts/build-words.mjs    # .cache/ecdict.csv -> data/words.json (needs the CSV)
 ```
+
+`scripts/build-client.mjs` looks for esbuild in `.cache/tools`, then `node_modules`, then `PATH`. Drop `ecdict.csv` from [ECDICT](https://github.com/skywind3000/ECDICT) into `.cache/` before rebuilding the word bank.
 
 Host code is plain ESM (`index.js`, `lib/`), no build step. The client bundle is wrapped in the `__ModuleLoader__` envelope by the build script; React comes from DSH's module table and is never bundled.
 
