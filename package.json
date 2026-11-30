@@ -1,0 +1,56 @@
+{
+  "name": "dsh-learn-english",
+  "version": "0.1.0",
+  "description": "Learn English inside DeepSeek Harness: a daily word list with recognition, sentence-blank spelling, and an AI story that ties the day's words together.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "vendor",
+    "data",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "english",
+    "vocabulary",
+    "fsrs",
+    "spaced-repetition"
+  ],
+  "license": "MIT",
+  "author": "FengBuPi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FengBuPi/dsh-learn-English.git"
+  },
+  "homepage": "https://github.com/FengBuPi/dsh-learn-English",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    },
+    "icon": "./icon.svg"
+  },
+  "scripts": {
+    "build:client": "node scripts/build-client.mjs",
+    "build:words": "node scripts/build-words.mjs"
+  }
+}
