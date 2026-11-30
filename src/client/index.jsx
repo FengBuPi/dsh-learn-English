@@ -216,6 +216,10 @@ async function api(path, body) {
   return data
 }
 
+function makeAttemptId() {
+  return globalThis.crypto?.randomUUID?.() || `a-${Date.now()}-${Math.random().toString(36).slice(2)}`
+}
+
 function speak(text, accent) {
   try {
     const synth = window.speechSynthesis
@@ -324,10 +328,17 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
   const [sentence, setSentence] = useState(null)
   const [sentenceLoading, setSentenceLoading] = useState(false)
   const inputRef = useRef(null)
+  const submittingRef = useRef(false)
+  const attemptRef = useRef(null)
+  const timerRef = useRef(null)
 
   const word = queue[index]
 
   useEffect(() => {
+    clearTimeout(timerRef.current)
+    timerRef.current = null
+    submittingRef.current = false
+    attemptRef.current = null
     setAttempts(0)
     setHint(0)
     setFeedback(null)
@@ -335,6 +346,10 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
     setSentence(null)
     setDraft('')
     inputRef.current?.focus()
+    return () => {
+      clearTimeout(timerRef.current)
+      timerRef.current = null
+    }
   }, [word, setDraft])
 
   useEffect(() => {
@@ -362,29 +377,46 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
   }, [word, state.today.entries, onToast])
 
   const finish = useCallback(
-    async (rating) => {
-      if (!word || busy) return
+    async rating => {
+      if (!word) return
+      submittingRef.current = true
       setBusy(true)
       try {
-        await onGraded(word, rating)
+        await onGraded(word, rating, attemptRef.current)
         setDraft('')
         setIndex(current => current + 1)
       } catch (error) {
+        submittingRef.current = false
         onToast(error.message, true)
       } finally {
         setBusy(false)
       }
     },
-    [word, busy, onGraded, onToast, setBusy, setDraft, setIndex],
+    [word, onGraded, onToast, setBusy, setDraft, setIndex],
+  )
+
+  const submit = useCallback(
+    rating => {
+      if (!word || submittingRef.current) return
+      attemptRef.current = makeAttemptId()
+      finish(rating)
+    },
+    [word, finish],
   )
 
   const check = useCallback(() => {
-    if (!word || revealed) return
+    if (!word || revealed || submittingRef.current) return
     const value = draft.trim().toLowerCase()
     if (value === word.toLowerCase()) {
       const rating = attempts === 0 && hint === 0 ? 3 : 2
+      submittingRef.current = true
+      attemptRef.current = makeAttemptId()
       setFeedback({ ok: true, text: '对了，进入下一个词。' })
-      setTimeout(() => finish(rating), 520)
+      clearTimeout(timerRef.current)
+      timerRef.current = setTimeout(() => {
+        timerRef.current = null
+        finish(rating)
+      }, 520)
       return
     }
     const next = attempts + 1
@@ -403,7 +435,7 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
   }, [word, revealed, draft, attempts, hint, finish, requeued, setQueue, setRequeued])
 
   const nextHint = useCallback(() => {
-    if (!word || revealed) return
+    if (!word || revealed || submittingRef.current) return
     const level = Math.min(3, hint + 1)
     setHint(level)
     if (level >= 3) {
@@ -498,7 +530,7 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
             </>
           )}
           {revealed && (
-            <button className="dle-btn primary" type="button" disabled={busy} onClick={() => finish(1)}>
+            <button className="dle-btn primary" type="button" disabled={busy} onClick={() => submit(1)}>
               下一词
             </button>
           )}
@@ -871,20 +903,25 @@ export function Page() {
       try {
         const result = await api('/known', { word })
         applyState(result)
+        const position = queue.indexOf(word)
+        if (position >= 0) {
+          setQueue(previous => previous.filter(item => item !== word))
+          setIndex(current => (position < current ? current - 1 : current))
+        }
       } catch (err) {
         notify(err.message, true)
       } finally {
         setBusy(false)
       }
     },
-    [applyState, notify],
+    [applyState, notify, queue, setIndex, setQueue],
   )
 
   const handleGraded = useCallback(
-    async (word, rating) => {
-      const result = await api('/grade', { word, rating })
+    async (word, rating, attemptId) => {
+      const result = await api('/grade', { word, rating, attemptId })
       setState(result)
-      return result.state
+      return result
     },
     [],
   )

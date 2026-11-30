@@ -1,0 +1,4182 @@
+{
+  "source": "ts-fsrs 5.2.0 long-term scheduler, request_retention as noted",
+  "generatedAt": "2026-11-30T15:31:59.301Z",
+  "cases": [
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-02T00:00:00.000Z",
+        "s": 0.212,
+        "d": 6.4133,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-05T00:00:00.000Z",
+        "s": 1.2931,
+        "d": 5.11217071,
+        "elapsed_days": 0,
+        "scheduled_days": 4,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-09T00:00:00.000Z",
+        "s": 2.3065,
+        "d": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 8,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-01T00:00:00.000Z",
+        "s": 8.2956,
+        "d": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 28,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-04T00:00:00.000Z",
+        "s": 0.212,
+        "d": 6.4133,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-07T00:00:00.000Z",
+        "s": 1.2931,
+        "d": 5.11217071,
+        "elapsed_days": 0,
+        "scheduled_days": 4,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-11T00:00:00.000Z",
+        "s": 2.3065,
+        "d": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 8,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-31T00:00:00.000Z",
+        "s": 8.2956,
+        "d": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 28,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-02T00:00:00.000Z",
+        "s": 0.212,
+        "d": 6.4133,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-05T00:00:00.000Z",
+        "s": 1.2931,
+        "d": 5.11217071,
+        "elapsed_days": 0,
+        "scheduled_days": 4,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-09T00:00:00.000Z",
+        "s": 2.3065,
+        "d": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 8,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-03-01T00:00:00.000Z",
+        "s": 8.2956,
+        "d": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 28,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-02T00:00:00.000Z",
+        "s": 0.212,
+        "d": 6.4133,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-03T00:00:00.000Z",
+        "s": 1.2931,
+        "d": 5.11217071,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-04T00:00:00.000Z",
+        "s": 2.3065,
+        "d": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 3,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-09T00:00:00.000Z",
+        "s": 8.2956,
+        "d": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 8,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-04T00:00:00.000Z",
+        "s": 0.212,
+        "d": 6.4133,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-05T00:00:00.000Z",
+        "s": 1.2931,
+        "d": 5.11217071,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-06T00:00:00.000Z",
+        "s": 2.3065,
+        "d": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 3,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-11T00:00:00.000Z",
+        "s": 8.2956,
+        "d": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 8,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-02T00:00:00.000Z",
+        "s": 0.212,
+        "d": 6.4133,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-03T00:00:00.000Z",
+        "s": 1.2931,
+        "d": 5.11217071,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-04T00:00:00.000Z",
+        "s": 2.3065,
+        "d": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 3,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-09T00:00:00.000Z",
+        "s": 8.2956,
+        "d": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 8,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-02T00:00:00.000Z",
+        "s": 0.212,
+        "d": 6.4133,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-03T00:00:00.000Z",
+        "s": 1.2931,
+        "d": 5.11217071,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-04T00:00:00.000Z",
+        "s": 2.3065,
+        "d": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 3,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-02-05T00:00:00.000Z",
+        "s": 8.2956,
+        "d": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 4,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-04T00:00:00.000Z",
+        "s": 0.212,
+        "d": 6.4133,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-05T00:00:00.000Z",
+        "s": 1.2931,
+        "d": 5.11217071,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-06T00:00:00.000Z",
+        "s": 2.3065,
+        "d": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 3,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2026-03-07T00:00:00.000Z",
+        "s": 8.2956,
+        "d": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 4,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-02T00:00:00.000Z",
+        "s": 0.212,
+        "d": 6.4133,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-03T00:00:00.000Z",
+        "s": 1.2931,
+        "d": 5.11217071,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-04T00:00:00.000Z",
+        "s": 2.3065,
+        "d": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 3,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "new",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-01T00:00:00.000Z",
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 0,
+        "last_review": null
+      },
+      "expected": {
+        "due": "2027-02-05T00:00:00.000Z",
+        "s": 8.2956,
+        "d": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 4,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-05T00:00:00.000Z",
+        "s": 1.24225312,
+        "d": 8.34176237,
+        "elapsed_days": 31,
+        "scheduled_days": 4,
+        "reps": 4,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-04-27T00:00:00.000Z",
+        "s": 25.67449766,
+        "d": 6.66599536,
+        "elapsed_days": 31,
+        "scheduled_days": 85,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-06-12T00:00:00.000Z",
+        "s": 39.37728245,
+        "d": 4.99022837,
+        "elapsed_days": 31,
+        "scheduled_days": 131,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-09-19T00:00:00.000Z",
+        "s": 69.3852123,
+        "d": 3.31446137,
+        "elapsed_days": 31,
+        "scheduled_days": 230,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-08T00:00:00.000Z",
+        "s": 1.38469104,
+        "d": 8.34176237,
+        "elapsed_days": 61,
+        "scheduled_days": 5,
+        "reps": 4,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-06-16T00:00:00.000Z",
+        "s": 31.61625599,
+        "d": 6.66599536,
+        "elapsed_days": 61,
+        "scheduled_days": 105,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-08-13T00:00:00.000Z",
+        "s": 49.25715995,
+        "d": 4.99022837,
+        "elapsed_days": 61,
+        "scheduled_days": 163,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-12-19T00:00:00.000Z",
+        "s": 87.88923487,
+        "d": 3.31446137,
+        "elapsed_days": 61,
+        "scheduled_days": 291,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-07T00:00:00.000Z",
+        "s": 1.81301954,
+        "d": 8.34176237,
+        "elapsed_days": 396,
+        "scheduled_days": 6,
+        "reps": 4,
+        "lapses": 1,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-07-09T00:00:00.000Z",
+        "s": 47.78858172,
+        "d": 6.66599536,
+        "elapsed_days": 396,
+        "scheduled_days": 158,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-10-12T00:00:00.000Z",
+        "s": 76.14829019,
+        "d": 4.99022837,
+        "elapsed_days": 396,
+        "scheduled_days": 253,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2028-05-04T00:00:00.000Z",
+        "s": 138.2536327,
+        "d": 3.31446137,
+        "elapsed_days": 396,
+        "scheduled_days": 458,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-02T00:00:00.000Z",
+        "s": 1.24225312,
+        "d": 8.34176237,
+        "elapsed_days": 31,
+        "scheduled_days": 1,
+        "reps": 4,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-27T00:00:00.000Z",
+        "s": 25.67449766,
+        "d": 6.66599536,
+        "elapsed_days": 31,
+        "scheduled_days": 26,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-12T00:00:00.000Z",
+        "s": 39.37728245,
+        "d": 4.99022837,
+        "elapsed_days": 31,
+        "scheduled_days": 39,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-04-11T00:00:00.000Z",
+        "s": 69.3852123,
+        "d": 3.31446137,
+        "elapsed_days": 31,
+        "scheduled_days": 69,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-04T00:00:00.000Z",
+        "s": 1.38469104,
+        "d": 8.34176237,
+        "elapsed_days": 61,
+        "scheduled_days": 1,
+        "reps": 4,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-04-04T00:00:00.000Z",
+        "s": 31.61625599,
+        "d": 6.66599536,
+        "elapsed_days": 61,
+        "scheduled_days": 32,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-04-21T00:00:00.000Z",
+        "s": 49.25715995,
+        "d": 4.99022837,
+        "elapsed_days": 61,
+        "scheduled_days": 49,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-05-30T00:00:00.000Z",
+        "s": 87.88923487,
+        "d": 3.31446137,
+        "elapsed_days": 61,
+        "scheduled_days": 88,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-03T00:00:00.000Z",
+        "s": 1.81301954,
+        "d": 8.34176237,
+        "elapsed_days": 396,
+        "scheduled_days": 2,
+        "reps": 4,
+        "lapses": 1,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-03-21T00:00:00.000Z",
+        "s": 47.78858172,
+        "d": 6.66599536,
+        "elapsed_days": 396,
+        "scheduled_days": 48,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-04-18T00:00:00.000Z",
+        "s": 76.14829019,
+        "d": 4.99022837,
+        "elapsed_days": 396,
+        "scheduled_days": 76,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-06-19T00:00:00.000Z",
+        "s": 138.2536327,
+        "d": 3.31446137,
+        "elapsed_days": 396,
+        "scheduled_days": 138,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-02T00:00:00.000Z",
+        "s": 1.24225312,
+        "d": 8.34176237,
+        "elapsed_days": 31,
+        "scheduled_days": 1,
+        "reps": 4,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-11T00:00:00.000Z",
+        "s": 25.67449766,
+        "d": 6.66599536,
+        "elapsed_days": 31,
+        "scheduled_days": 10,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-17T00:00:00.000Z",
+        "s": 39.37728245,
+        "d": 4.99022837,
+        "elapsed_days": 31,
+        "scheduled_days": 16,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-01T00:00:00.000Z",
+        "s": 69.3852123,
+        "d": 3.31446137,
+        "elapsed_days": 31,
+        "scheduled_days": 28,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-04T00:00:00.000Z",
+        "s": 1.38469104,
+        "d": 8.34176237,
+        "elapsed_days": 61,
+        "scheduled_days": 1,
+        "reps": 4,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-16T00:00:00.000Z",
+        "s": 31.61625599,
+        "d": 6.66599536,
+        "elapsed_days": 61,
+        "scheduled_days": 13,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-23T00:00:00.000Z",
+        "s": 49.25715995,
+        "d": 4.99022837,
+        "elapsed_days": 61,
+        "scheduled_days": 20,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-04-07T00:00:00.000Z",
+        "s": 87.88923487,
+        "d": 3.31446137,
+        "elapsed_days": 61,
+        "scheduled_days": 35,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-02T00:00:00.000Z",
+        "s": 1.81301954,
+        "d": 8.34176237,
+        "elapsed_days": 396,
+        "scheduled_days": 1,
+        "reps": 4,
+        "lapses": 1,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-20T00:00:00.000Z",
+        "s": 47.78858172,
+        "d": 6.66599536,
+        "elapsed_days": 396,
+        "scheduled_days": 19,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-03-04T00:00:00.000Z",
+        "s": 76.14829019,
+        "d": 4.99022837,
+        "elapsed_days": 396,
+        "scheduled_days": 31,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "review",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 5,
+        "difficulty": 5,
+        "elapsed_days": 2,
+        "scheduled_days": 5,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-03-29T00:00:00.000Z",
+        "s": 138.2536327,
+        "d": 3.31446137,
+        "elapsed_days": 396,
+        "scheduled_days": 56,
+        "reps": 4,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-02T00:00:00.000Z",
+        "s": 0.31897396,
+        "d": 9.32784197,
+        "elapsed_days": 31,
+        "scheduled_days": 1,
+        "reps": 2,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-13T00:00:00.000Z",
+        "s": 3.4912166,
+        "d": 8.65753517,
+        "elapsed_days": 31,
+        "scheduled_days": 12,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-19T00:00:00.000Z",
+        "s": 5.47375558,
+        "d": 7.98722837,
+        "elapsed_days": 31,
+        "scheduled_days": 18,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-06T00:00:00.000Z",
+        "s": 9.81534682,
+        "d": 7.31692157,
+        "elapsed_days": 31,
+        "scheduled_days": 33,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-04T00:00:00.000Z",
+        "s": 0.34745681,
+        "d": 9.32784197,
+        "elapsed_days": 61,
+        "scheduled_days": 1,
+        "reps": 2,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-16T00:00:00.000Z",
+        "s": 3.8950018,
+        "d": 8.65753517,
+        "elapsed_days": 61,
+        "scheduled_days": 13,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-23T00:00:00.000Z",
+        "s": 6.14516428,
+        "d": 7.98722837,
+        "elapsed_days": 61,
+        "scheduled_days": 20,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-04-09T00:00:00.000Z",
+        "s": 11.07282817,
+        "d": 7.31692157,
+        "elapsed_days": 61,
+        "scheduled_days": 37,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-02T00:00:00.000Z",
+        "s": 0.42294755,
+        "d": 9.32784197,
+        "elapsed_days": 396,
+        "scheduled_days": 1,
+        "reps": 2,
+        "lapses": 1,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-17T00:00:00.000Z",
+        "s": 4.88891119,
+        "d": 8.65753517,
+        "elapsed_days": 396,
+        "scheduled_days": 16,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-27T00:00:00.000Z",
+        "s": 7.79782372,
+        "d": 7.98722837,
+        "elapsed_days": 396,
+        "scheduled_days": 26,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-03-20T00:00:00.000Z",
+        "s": 14.16809405,
+        "d": 7.31692157,
+        "elapsed_days": 396,
+        "scheduled_days": 47,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-02T00:00:00.000Z",
+        "s": 0.31897396,
+        "d": 9.32784197,
+        "elapsed_days": 31,
+        "scheduled_days": 1,
+        "reps": 2,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-04T00:00:00.000Z",
+        "s": 3.4912166,
+        "d": 8.65753517,
+        "elapsed_days": 31,
+        "scheduled_days": 3,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-06T00:00:00.000Z",
+        "s": 5.47375558,
+        "d": 7.98722837,
+        "elapsed_days": 31,
+        "scheduled_days": 5,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-11T00:00:00.000Z",
+        "s": 9.81534682,
+        "d": 7.31692157,
+        "elapsed_days": 31,
+        "scheduled_days": 10,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-04T00:00:00.000Z",
+        "s": 0.34745681,
+        "d": 9.32784197,
+        "elapsed_days": 61,
+        "scheduled_days": 1,
+        "reps": 2,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-07T00:00:00.000Z",
+        "s": 3.8950018,
+        "d": 8.65753517,
+        "elapsed_days": 61,
+        "scheduled_days": 4,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-09T00:00:00.000Z",
+        "s": 6.14516428,
+        "d": 7.98722837,
+        "elapsed_days": 61,
+        "scheduled_days": 6,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-14T00:00:00.000Z",
+        "s": 11.07282817,
+        "d": 7.31692157,
+        "elapsed_days": 61,
+        "scheduled_days": 11,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-02T00:00:00.000Z",
+        "s": 0.42294755,
+        "d": 9.32784197,
+        "elapsed_days": 396,
+        "scheduled_days": 1,
+        "reps": 2,
+        "lapses": 1,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-06T00:00:00.000Z",
+        "s": 4.88891119,
+        "d": 8.65753517,
+        "elapsed_days": 396,
+        "scheduled_days": 5,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-09T00:00:00.000Z",
+        "s": 7.79782372,
+        "d": 7.98722837,
+        "elapsed_days": 396,
+        "scheduled_days": 8,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-15T00:00:00.000Z",
+        "s": 14.16809405,
+        "d": 7.31692157,
+        "elapsed_days": 396,
+        "scheduled_days": 14,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-02T00:00:00.000Z",
+        "s": 0.31897396,
+        "d": 9.32784197,
+        "elapsed_days": 31,
+        "scheduled_days": 1,
+        "reps": 2,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-03T00:00:00.000Z",
+        "s": 3.4912166,
+        "d": 8.65753517,
+        "elapsed_days": 31,
+        "scheduled_days": 2,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-04T00:00:00.000Z",
+        "s": 5.47375558,
+        "d": 7.98722837,
+        "elapsed_days": 31,
+        "scheduled_days": 3,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-05T00:00:00.000Z",
+        "s": 9.81534682,
+        "d": 7.31692157,
+        "elapsed_days": 31,
+        "scheduled_days": 4,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-04T00:00:00.000Z",
+        "s": 0.34745681,
+        "d": 9.32784197,
+        "elapsed_days": 61,
+        "scheduled_days": 1,
+        "reps": 2,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-05T00:00:00.000Z",
+        "s": 3.8950018,
+        "d": 8.65753517,
+        "elapsed_days": 61,
+        "scheduled_days": 2,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-06T00:00:00.000Z",
+        "s": 6.14516428,
+        "d": 7.98722837,
+        "elapsed_days": 61,
+        "scheduled_days": 3,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-07T00:00:00.000Z",
+        "s": 11.07282817,
+        "d": 7.31692157,
+        "elapsed_days": 61,
+        "scheduled_days": 4,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-02T00:00:00.000Z",
+        "s": 0.42294755,
+        "d": 9.32784197,
+        "elapsed_days": 396,
+        "scheduled_days": 1,
+        "reps": 2,
+        "lapses": 1,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-03T00:00:00.000Z",
+        "s": 4.88891119,
+        "d": 8.65753517,
+        "elapsed_days": 396,
+        "scheduled_days": 2,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-04T00:00:00.000Z",
+        "s": 7.79782372,
+        "d": 7.98722837,
+        "elapsed_days": 396,
+        "scheduled_days": 3,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "low-stability",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 0.5,
+        "difficulty": 8,
+        "elapsed_days": 2,
+        "scheduled_days": 1,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-07T00:00:00.000Z",
+        "s": 14.16809405,
+        "d": 7.31692157,
+        "elapsed_days": 396,
+        "scheduled_days": 6,
+        "reps": 2,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-04-08T00:00:00.000Z",
+        "s": 19.9553543,
+        "d": 7.35568277,
+        "elapsed_days": 31,
+        "scheduled_days": 66,
+        "reps": 10,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2126-01-08T00:00:00.000Z",
+        "s": 30023.55719146,
+        "d": 4.67445557,
+        "elapsed_days": 31,
+        "scheduled_days": 36500,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2126-01-09T00:00:00.000Z",
+        "s": 30039.17058774,
+        "d": 1.99322837,
+        "elapsed_days": 31,
+        "scheduled_days": 36501,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2126-01-10T00:00:00.000Z",
+        "s": 30073.36259377,
+        "d": 1,
+        "elapsed_days": 31,
+        "scheduled_days": 36502,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-05-08T00:00:00.000Z",
+        "s": 19.96031838,
+        "d": 7.35568277,
+        "elapsed_days": 61,
+        "scheduled_days": 66,
+        "reps": 10,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2126-02-07T00:00:00.000Z",
+        "s": 30046.32951142,
+        "d": 4.67445557,
+        "elapsed_days": 61,
+        "scheduled_days": 36500,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2126-02-08T00:00:00.000Z",
+        "s": 30077.03610146,
+        "d": 1.99322837,
+        "elapsed_days": 61,
+        "scheduled_days": 36501,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2126-02-09T00:00:00.000Z",
+        "s": 30144.28091442,
+        "d": 1,
+        "elapsed_days": 61,
+        "scheduled_days": 36502,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-04-08T00:00:00.000Z",
+        "s": 20.01545848,
+        "d": 7.35568277,
+        "elapsed_days": 396,
+        "scheduled_days": 66,
+        "reps": 10,
+        "lapses": 1,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2127-01-08T00:00:00.000Z",
+        "s": 30299.08353801,
+        "d": 4.67445557,
+        "elapsed_days": 396,
+        "scheduled_days": 36500,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2127-01-09T00:00:00.000Z",
+        "s": 30497.31216829,
+        "d": 1.99322837,
+        "elapsed_days": 396,
+        "scheduled_days": 36501,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.8,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2127-01-10T00:00:00.000Z",
+        "s": 30931.41595999,
+        "d": 1,
+        "elapsed_days": 396,
+        "scheduled_days": 36502,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-21T00:00:00.000Z",
+        "s": 19.9553543,
+        "d": 7.35568277,
+        "elapsed_days": 31,
+        "scheduled_days": 20,
+        "reps": 10,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2108-04-16T00:00:00.000Z",
+        "s": 30023.55719146,
+        "d": 4.67445557,
+        "elapsed_days": 31,
+        "scheduled_days": 30024,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2108-05-01T00:00:00.000Z",
+        "s": 30039.17058774,
+        "d": 1.99322837,
+        "elapsed_days": 31,
+        "scheduled_days": 30039,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2108-06-04T00:00:00.000Z",
+        "s": 30073.36259377,
+        "d": 1,
+        "elapsed_days": 31,
+        "scheduled_days": 30073,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-23T00:00:00.000Z",
+        "s": 19.96031838,
+        "d": 7.35568277,
+        "elapsed_days": 61,
+        "scheduled_days": 20,
+        "reps": 10,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2108-06-07T00:00:00.000Z",
+        "s": 30046.32951142,
+        "d": 4.67445557,
+        "elapsed_days": 61,
+        "scheduled_days": 30046,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2108-07-08T00:00:00.000Z",
+        "s": 30077.03610146,
+        "d": 1.99322837,
+        "elapsed_days": 61,
+        "scheduled_days": 30077,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2108-09-13T00:00:00.000Z",
+        "s": 30144.28091442,
+        "d": 1,
+        "elapsed_days": 61,
+        "scheduled_days": 30144,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-21T00:00:00.000Z",
+        "s": 20.01545848,
+        "d": 7.35568277,
+        "elapsed_days": 396,
+        "scheduled_days": 20,
+        "reps": 10,
+        "lapses": 1,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2110-01-16T00:00:00.000Z",
+        "s": 30299.08353801,
+        "d": 4.67445557,
+        "elapsed_days": 396,
+        "scheduled_days": 30299,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2110-08-02T00:00:00.000Z",
+        "s": 30497.31216829,
+        "d": 1.99322837,
+        "elapsed_days": 396,
+        "scheduled_days": 30497,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.9,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2111-10-10T00:00:00.000Z",
+        "s": 30931.41595999,
+        "d": 1,
+        "elapsed_days": 396,
+        "scheduled_days": 30931,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-02-09T00:00:00.000Z",
+        "s": 19.9553543,
+        "d": 7.35568277,
+        "elapsed_days": 31,
+        "scheduled_days": 8,
+        "reps": 10,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2059-03-06T00:00:00.000Z",
+        "s": 30023.55719146,
+        "d": 4.67445557,
+        "elapsed_days": 31,
+        "scheduled_days": 12086,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2059-03-13T00:00:00.000Z",
+        "s": 30039.17058774,
+        "d": 1.99322837,
+        "elapsed_days": 31,
+        "scheduled_days": 12093,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2026-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2059-03-26T00:00:00.000Z",
+        "s": 30073.36259377,
+        "d": 1,
+        "elapsed_days": 31,
+        "scheduled_days": 12106,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2026-03-11T00:00:00.000Z",
+        "s": 19.96031838,
+        "d": 7.35568277,
+        "elapsed_days": 61,
+        "scheduled_days": 8,
+        "reps": 10,
+        "lapses": 1,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2059-04-14T00:00:00.000Z",
+        "s": 30046.32951142,
+        "d": 4.67445557,
+        "elapsed_days": 61,
+        "scheduled_days": 12095,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2059-04-27T00:00:00.000Z",
+        "s": 30077.03610146,
+        "d": 1.99322837,
+        "elapsed_days": 61,
+        "scheduled_days": 12108,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2026-03-03T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2059-05-24T00:00:00.000Z",
+        "s": 30144.28091442,
+        "d": 1,
+        "elapsed_days": 61,
+        "scheduled_days": 12135,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2026-03-03T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 1,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2027-02-09T00:00:00.000Z",
+        "s": 20.01545848,
+        "d": 7.35568277,
+        "elapsed_days": 396,
+        "scheduled_days": 8,
+        "reps": 10,
+        "lapses": 1,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 2,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2060-06-24T00:00:00.000Z",
+        "s": 30299.08353801,
+        "d": 4.67445557,
+        "elapsed_days": 396,
+        "scheduled_days": 12197,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 3,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2060-09-12T00:00:00.000Z",
+        "s": 30497.31216829,
+        "d": 1.99322837,
+        "elapsed_days": 396,
+        "scheduled_days": 12277,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "high-stability",
+      "retention": 0.95,
+      "now": "2027-02-01T00:00:00.000Z",
+      "rating": 4,
+      "card": {
+        "due": "2026-01-03T00:00:00.000Z",
+        "stability": 30000,
+        "difficulty": 2,
+        "elapsed_days": 2,
+        "scheduled_days": 30000,
+        "reps": 9,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": 2,
+        "last_review": "2026-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "due": "2061-03-06T00:00:00.000Z",
+        "s": 30931.41595999,
+        "d": 1,
+        "elapsed_days": 396,
+        "scheduled_days": 12452,
+        "reps": 10,
+        "lapses": 0,
+        "state": 2,
+        "last": "2027-02-01T00:00:00.000Z"
+      }
+    }
+  ]
+}

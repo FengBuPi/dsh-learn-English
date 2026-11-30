@@ -51,6 +51,8 @@
   },
   "scripts": {
     "build:client": "node scripts/build-client.mjs",
-    "build:words": "node scripts/build-words.mjs"
+    "build:words": "node scripts/build-words.mjs",
+    "test": "node --test",
+    "check": "npm test && npm run build:client && git diff --exit-code -- client.js"
   }
 }

@@ -243,6 +243,9 @@ async function api(path, body) {
   if (!response.ok || data.ok === false) throw new Error(data.error || `\u8BF7\u6C42\u5931\u8D25\uFF08HTTP ${response.status}\uFF09`);
   return data;
 }
+function makeAttemptId() {
+  return globalThis.crypto?.randomUUID?.() || `a-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
 function speak(text, accent) {
   try {
     const synth = window.speechSynthesis;
@@ -296,8 +299,15 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
   const [sentence, setSentence] = (0, import_react.useState)(null);
   const [sentenceLoading, setSentenceLoading] = (0, import_react.useState)(false);
   const inputRef = (0, import_react.useRef)(null);
+  const submittingRef = (0, import_react.useRef)(false);
+  const attemptRef = (0, import_react.useRef)(null);
+  const timerRef = (0, import_react.useRef)(null);
   const word = queue[index];
   (0, import_react.useEffect)(() => {
+    clearTimeout(timerRef.current);
+    timerRef.current = null;
+    submittingRef.current = false;
+    attemptRef.current = null;
     setAttempts(0);
     setHint(0);
     setFeedback(null);
@@ -305,6 +315,10 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
     setSentence(null);
     setDraft("");
     inputRef.current?.focus();
+    return () => {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    };
   }, [word, setDraft]);
   (0, import_react.useEffect)(() => {
     if (!word) return;
@@ -328,27 +342,43 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
   }, [word, state.today.entries, onToast]);
   const finish = (0, import_react.useCallback)(
     async (rating) => {
-      if (!word || busy) return;
+      if (!word) return;
+      submittingRef.current = true;
       setBusy(true);
       try {
-        await onGraded(word, rating);
+        await onGraded(word, rating, attemptRef.current);
         setDraft("");
         setIndex((current) => current + 1);
       } catch (error) {
+        submittingRef.current = false;
         onToast(error.message, true);
       } finally {
         setBusy(false);
       }
     },
-    [word, busy, onGraded, onToast, setBusy, setDraft, setIndex]
+    [word, onGraded, onToast, setBusy, setDraft, setIndex]
+  );
+  const submit = (0, import_react.useCallback)(
+    (rating) => {
+      if (!word || submittingRef.current) return;
+      attemptRef.current = makeAttemptId();
+      finish(rating);
+    },
+    [word, finish]
   );
   const check = (0, import_react.useCallback)(() => {
-    if (!word || revealed) return;
+    if (!word || revealed || submittingRef.current) return;
     const value = draft.trim().toLowerCase();
     if (value === word.toLowerCase()) {
       const rating = attempts === 0 && hint === 0 ? 3 : 2;
+      submittingRef.current = true;
+      attemptRef.current = makeAttemptId();
       setFeedback({ ok: true, text: "\u5BF9\u4E86\uFF0C\u8FDB\u5165\u4E0B\u4E00\u4E2A\u8BCD\u3002" });
-      setTimeout(() => finish(rating), 520);
+      clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => {
+        timerRef.current = null;
+        finish(rating);
+      }, 520);
       return;
     }
     const next = attempts + 1;
@@ -366,7 +396,7 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
     inputRef.current?.focus();
   }, [word, revealed, draft, attempts, hint, finish, requeued, setQueue, setRequeued]);
   const nextHint = (0, import_react.useCallback)(() => {
-    if (!word || revealed) return;
+    if (!word || revealed || submittingRef.current) return;
     const level = Math.min(3, hint + 1);
     setHint(level);
     if (level >= 3) {
@@ -407,7 +437,7 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
       }
     }
   );
-  return /* @__PURE__ */ import_react.default.createElement("div", null, /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-taskbar" }, /* @__PURE__ */ import_react.default.createElement("span", null, "\u62FC\u5199 \xB7 ", Math.min(index + 1, queue.length), "/", queue.length), /* @__PURE__ */ import_react.default.createElement("span", null, "\u4ECA\u65E5\u5B8C\u6210 ", done, "/", total)), /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-card" }, sentenceLoading && /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-loading" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "dle-dot" }), /* @__PURE__ */ import_react.default.createElement("span", { className: "dle-dot" }), /* @__PURE__ */ import_react.default.createElement("span", { className: "dle-dot" }), "\u6B63\u5728\u4E3A\u8FD9\u4E2A\u8BCD\u9020\u4E00\u4E2A\u53E5\u5B50\u2026"), sentence && /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-sentence" }, splitBlank(sentence.s, word).map((piece, i) => piece.blank ? /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, { key: "blank" }, blankInput()) : /* @__PURE__ */ import_react.default.createElement("span", { key: `t${i}` }, piece.text))), sentence && /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-trans" }, sentence.t), !sentenceLoading && !sentence && /* @__PURE__ */ import_react.default.createElement("div", null, /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-taskbar", style: { marginBottom: 10 } }, /* @__PURE__ */ import_react.default.createElement("span", null, "\u4F8B\u53E5\u6682\u65F6\u751F\u6210\u4E0D\u4E86\uFF0C\u5148\u5C06\u8FD9\u4E2A\u8BCD\u62FC\u51FA\u6765")), /* @__PURE__ */ import_react.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 14 } }, blankInput(), /* @__PURE__ */ import_react.default.createElement("span", { className: "dle-trans", style: { marginTop: 0 } }, entry?.t?.split("\n")[0]))), hint >= 2 && /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-trans" }, "\u91CA\u4E49\uFF1A", entry?.t), /* @__PURE__ */ import_react.default.createElement("div", { className: `dle-feedback ${feedback ? feedback.ok ? "ok" : "bad" : ""}` }, feedback?.text), /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-actions", style: { justifyContent: "flex-start" } }, !revealed && /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("button", { className: "dle-btn primary", type: "button", disabled: busy || sentenceLoading, onClick: check }, "\u68C0\u67E5 ", /* @__PURE__ */ import_react.default.createElement("span", { className: "dle-kbd" }, "\u21B5")), /* @__PURE__ */ import_react.default.createElement("button", { className: "dle-btn", type: "button", disabled: busy || hint >= 3, onClick: nextHint }, "\u63D0\u793A ", hint, "/3")), revealed && /* @__PURE__ */ import_react.default.createElement("button", { className: "dle-btn primary", type: "button", disabled: busy, onClick: () => finish(1) }, "\u4E0B\u4E00\u8BCD"))));
+  return /* @__PURE__ */ import_react.default.createElement("div", null, /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-taskbar" }, /* @__PURE__ */ import_react.default.createElement("span", null, "\u62FC\u5199 \xB7 ", Math.min(index + 1, queue.length), "/", queue.length), /* @__PURE__ */ import_react.default.createElement("span", null, "\u4ECA\u65E5\u5B8C\u6210 ", done, "/", total)), /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-card" }, sentenceLoading && /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-loading" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "dle-dot" }), /* @__PURE__ */ import_react.default.createElement("span", { className: "dle-dot" }), /* @__PURE__ */ import_react.default.createElement("span", { className: "dle-dot" }), "\u6B63\u5728\u4E3A\u8FD9\u4E2A\u8BCD\u9020\u4E00\u4E2A\u53E5\u5B50\u2026"), sentence && /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-sentence" }, splitBlank(sentence.s, word).map((piece, i) => piece.blank ? /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, { key: "blank" }, blankInput()) : /* @__PURE__ */ import_react.default.createElement("span", { key: `t${i}` }, piece.text))), sentence && /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-trans" }, sentence.t), !sentenceLoading && !sentence && /* @__PURE__ */ import_react.default.createElement("div", null, /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-taskbar", style: { marginBottom: 10 } }, /* @__PURE__ */ import_react.default.createElement("span", null, "\u4F8B\u53E5\u6682\u65F6\u751F\u6210\u4E0D\u4E86\uFF0C\u5148\u5C06\u8FD9\u4E2A\u8BCD\u62FC\u51FA\u6765")), /* @__PURE__ */ import_react.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 14 } }, blankInput(), /* @__PURE__ */ import_react.default.createElement("span", { className: "dle-trans", style: { marginTop: 0 } }, entry?.t?.split("\n")[0]))), hint >= 2 && /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-trans" }, "\u91CA\u4E49\uFF1A", entry?.t), /* @__PURE__ */ import_react.default.createElement("div", { className: `dle-feedback ${feedback ? feedback.ok ? "ok" : "bad" : ""}` }, feedback?.text), /* @__PURE__ */ import_react.default.createElement("div", { className: "dle-actions", style: { justifyContent: "flex-start" } }, !revealed && /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("button", { className: "dle-btn primary", type: "button", disabled: busy || sentenceLoading, onClick: check }, "\u68C0\u67E5 ", /* @__PURE__ */ import_react.default.createElement("span", { className: "dle-kbd" }, "\u21B5")), /* @__PURE__ */ import_react.default.createElement("button", { className: "dle-btn", type: "button", disabled: busy || hint >= 3, onClick: nextHint }, "\u63D0\u793A ", hint, "/3")), revealed && /* @__PURE__ */ import_react.default.createElement("button", { className: "dle-btn primary", type: "button", disabled: busy, onClick: () => submit(1) }, "\u4E0B\u4E00\u8BCD"))));
 }
 function WritePane({ state, onToast, busy, setBusy, refresh }) {
   const { settings } = state;
@@ -585,19 +615,24 @@ function Page() {
       try {
         const result = await api("/known", { word });
         applyState(result);
+        const position = queue.indexOf(word);
+        if (position >= 0) {
+          setQueue((previous) => previous.filter((item) => item !== word));
+          setIndex((current) => position < current ? current - 1 : current);
+        }
       } catch (err) {
         notify(err.message, true);
       } finally {
         setBusy(false);
       }
     },
-    [applyState, notify]
+    [applyState, notify, queue, setIndex, setQueue]
   );
   const handleGraded = (0, import_react.useCallback)(
-    async (word, rating) => {
-      const result = await api("/grade", { word, rating });
+    async (word, rating, attemptId) => {
+      const result = await api("/grade", { word, rating, attemptId });
       setState(result);
-      return result.state;
+      return result;
     },
     []
   );
