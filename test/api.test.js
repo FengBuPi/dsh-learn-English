@@ -113,6 +113,48 @@ test('the same grade attempt only advances FSRS once', async () => {
   }
 })
 
+
+test('same-origin settings writes are persisted and reflected in state', async () => {
+  const { store, dispose } = await tempStore()
+  try {
+    const api = new EnglishApi(ctx, { store })
+    const response = await api.handle(new Request('http://127.0.0.1:60584/english/api/settings', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:60584' },
+      body: JSON.stringify({ dailyCount: 30 }),
+    }))
+    assert.equal(response.status, 200)
+    const payload = await response.json()
+    assert.equal(payload.settings.dailyCount, 30)
+    assert.equal(payload.state.settings.dailyCount, 30)
+    assert.equal((await store.read('settings.json')).dailyCount, 30)
+  } finally {
+    await dispose()
+  }
+})
+
+test('marking a word as known schedules it and completes the day', async () => {
+  const { store, dispose } = await tempStore()
+  try {
+    const word = 'abandon'
+    await store.write(`days/${dayKeyOf()}.json`, dayFile(word, {
+      recognised: false,
+      spelled: false,
+      wrong: 0,
+      recognitionOnly: false,
+    }))
+    const api = new EnglishApi(ctx, { store })
+    const state = await api.markKnown(word)
+    const progress = await store.read('progress.json', () => ({}))
+    assert.equal(progress[word].known, true)
+    assert.ok(Date.parse(progress[word].due) > Date.now() + 29 * 86_400_000)
+    assert.equal(state.today.completed, true)
+    assert.equal(state.today.entries[0].recognitionOnly, true)
+  } finally {
+    await dispose()
+  }
+})
+
 test('mutations reject non-JSON and cross-origin requests', async () => {
   const { store, dispose } = await tempStore()
   try {

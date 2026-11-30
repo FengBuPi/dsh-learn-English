@@ -1,16 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-const PANEL_ID = 'english'
-const API = '/english/api'
-const TAGS = [
-  ['cet4', '四级'],
-  ['cet6', '六级'],
-  ['ky', '考研'],
-  ['ielts', '雅思'],
-  ['toefl', '托福'],
-  ['gre', 'GRE'],
-]
-const COUNTS = [10, 20, 30, 50]
+import { API_PREFIX as API, COUNTS, PANEL_ID, TAG_LABELS, TAGS } from '../../lib/contract.js'
+
+const TAG_OPTIONS = TAGS.map(tag => [tag, TAG_LABELS[tag]])
 
 const CSS = `
 .dle-root {
@@ -708,7 +700,7 @@ function SettingsSheet({ state, onClose, onSaved, onToast, busy, setBusy }) {
         <div className="dle-field">
           <label>词库范围</label>
           <div className="dle-chips">
-            {TAGS.map(([tag, label]) => (
+            {TAG_OPTIONS.map(([tag, label]) => (
               <button key={tag} className="dle-chip" data-on={settings.tag === tag ? '1' : '0'} type="button" onClick={() => save({ tag })}>
                 {label} · {state.bankMeta?.[tag] || 0}
               </button>
