@@ -28,6 +28,7 @@ execFileSync(
     '--platform=browser',
     '--target=es2020',
     '--jsx=transform',
+    '--loader:.css=text',
     '--external:react',
     `--outfile=${root}build/client.bundle.js`,
     '--log-level=warning',
