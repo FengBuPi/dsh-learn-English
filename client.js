@@ -261,26 +261,36 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
       timerRef.current = null;
     };
   }, [word, setDraft]);
+  const loadSentence = (0, import_react5.useCallback)(
+    (force = false) => {
+      if (!word) return () => {
+      };
+      let alive = true;
+      setSentenceLoading(true);
+      api("/sentence", { word, force }).then((result) => {
+        if (alive) setSentence(result.sentence);
+      }).catch((error) => {
+        if (alive) onToast(error.message, true);
+      }).finally(() => {
+        if (alive) setSentenceLoading(false);
+      });
+      return () => {
+        alive = false;
+      };
+    },
+    [word, onToast]
+  );
   (0, import_react5.useEffect)(() => {
     if (!word) return;
+    setSentence(null);
+    setSentenceLoading(false);
     const cached = state.today.entries.find((entry2) => entry2.w === word)?.sentence;
     if (cached) {
       setSentence(cached);
       return;
     }
-    let alive = true;
-    setSentenceLoading(true);
-    api("/sentence", { word }).then((result) => {
-      if (alive) setSentence(result.sentence);
-    }).catch((error) => {
-      if (alive) onToast(error.message, true);
-    }).finally(() => {
-      if (alive) setSentenceLoading(false);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [word, state.today.entries, onToast]);
+    return loadSentence(false);
+  }, [word, state.today.entries, loadSentence]);
   const finish = (0, import_react5.useCallback)(
     async (rating) => {
       if (!word) return;
@@ -378,7 +388,7 @@ function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, setBusy, q
       }
     }
   );
-  return /* @__PURE__ */ import_react5.default.createElement("div", null, /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-taskbar" }, /* @__PURE__ */ import_react5.default.createElement("span", null, "\u62FC\u5199 \xB7 ", Math.min(index + 1, queue.length), "/", queue.length), /* @__PURE__ */ import_react5.default.createElement("span", null, "\u4ECA\u65E5\u5B8C\u6210 ", done, "/", total)), /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-card" }, sentenceLoading && /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-loading" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "dle-dot" }), /* @__PURE__ */ import_react5.default.createElement("span", { className: "dle-dot" }), /* @__PURE__ */ import_react5.default.createElement("span", { className: "dle-dot" }), "\u6B63\u5728\u4E3A\u8FD9\u4E2A\u8BCD\u9020\u4E00\u4E2A\u53E5\u5B50\u2026"), sentence && /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-sentence" }, splitBlank(sentence.s, word).map((piece, i) => piece.blank ? /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, { key: "blank" }, blankInput()) : /* @__PURE__ */ import_react5.default.createElement("span", { key: `t${i}` }, piece.text))), sentence && /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-trans" }, sentence.t), !sentenceLoading && !sentence && /* @__PURE__ */ import_react5.default.createElement("div", null, /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-taskbar", style: { marginBottom: 10 } }, /* @__PURE__ */ import_react5.default.createElement("span", null, "\u4F8B\u53E5\u6682\u65F6\u751F\u6210\u4E0D\u4E86\uFF0C\u5148\u5C06\u8FD9\u4E2A\u8BCD\u62FC\u51FA\u6765")), /* @__PURE__ */ import_react5.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 14 } }, blankInput(), /* @__PURE__ */ import_react5.default.createElement("span", { className: "dle-trans", style: { marginTop: 0 } }, entry?.t?.split("\n")[0]))), hint >= 2 && /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-trans" }, "\u91CA\u4E49\uFF1A", entry?.t), /* @__PURE__ */ import_react5.default.createElement("div", { className: `dle-feedback ${feedback ? feedback.ok ? "ok" : "bad" : ""}` }, feedback?.text), /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-actions", style: { justifyContent: "flex-start" } }, !revealed && /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("button", { className: "dle-btn primary", type: "button", disabled: busy || sentenceLoading, onClick: check }, "\u68C0\u67E5 ", /* @__PURE__ */ import_react5.default.createElement("span", { className: "dle-kbd" }, "\u21B5")), /* @__PURE__ */ import_react5.default.createElement("button", { className: "dle-btn", type: "button", disabled: busy || hint >= 3, onClick: nextHint }, "\u63D0\u793A ", hint, "/3")), revealed && /* @__PURE__ */ import_react5.default.createElement("button", { className: "dle-btn primary", type: "button", disabled: busy, onClick: () => submit(1) }, "\u4E0B\u4E00\u8BCD"))));
+  return /* @__PURE__ */ import_react5.default.createElement("div", null, /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-taskbar" }, /* @__PURE__ */ import_react5.default.createElement("span", null, "\u62FC\u5199 \xB7 ", Math.min(index + 1, queue.length), "/", queue.length), /* @__PURE__ */ import_react5.default.createElement("span", null, "\u4ECA\u65E5\u5B8C\u6210 ", done, "/", total)), /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-card" }, sentenceLoading && /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-loading" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "dle-dot" }), /* @__PURE__ */ import_react5.default.createElement("span", { className: "dle-dot" }), /* @__PURE__ */ import_react5.default.createElement("span", { className: "dle-dot" }), "\u6B63\u5728\u4E3A\u8FD9\u4E2A\u8BCD\u9020\u4E00\u4E2A\u53E5\u5B50\u2026"), sentence && /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-sentence" }, splitBlank(sentence.s, word).map((piece, i) => piece.blank ? /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, { key: "blank" }, blankInput()) : /* @__PURE__ */ import_react5.default.createElement("span", { key: `t${i}` }, piece.text))), sentence && /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-trans" }, sentence.t), !sentenceLoading && !sentence && /* @__PURE__ */ import_react5.default.createElement("div", null, /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-taskbar", style: { marginBottom: 10 } }, /* @__PURE__ */ import_react5.default.createElement("span", null, "\u4F8B\u53E5\u6682\u65F6\u751F\u6210\u4E0D\u4E86\uFF0C\u5148\u5C06\u8FD9\u4E2A\u8BCD\u62FC\u51FA\u6765")), /* @__PURE__ */ import_react5.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 14 } }, blankInput(), /* @__PURE__ */ import_react5.default.createElement("span", { className: "dle-trans", style: { marginTop: 0 } }, entry?.t?.split("\n")[0]))), hint >= 2 && /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-trans" }, "\u91CA\u4E49\uFF1A", entry?.t), /* @__PURE__ */ import_react5.default.createElement("div", { className: `dle-feedback ${feedback ? feedback.ok ? "ok" : "bad" : ""}` }, feedback?.text), /* @__PURE__ */ import_react5.default.createElement("div", { className: "dle-actions", style: { justifyContent: "flex-start" } }, !revealed && /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("button", { className: "dle-btn primary", type: "button", disabled: busy || sentenceLoading, onClick: check }, "\u68C0\u67E5 ", /* @__PURE__ */ import_react5.default.createElement("span", { className: "dle-kbd" }, "\u21B5")), /* @__PURE__ */ import_react5.default.createElement("button", { className: "dle-btn", type: "button", disabled: busy || hint >= 3, onClick: nextHint }, "\u63D0\u793A ", hint, "/3"), sentence && /* @__PURE__ */ import_react5.default.createElement("button", { className: "dle-btn", type: "button", disabled: busy || sentenceLoading, onClick: () => loadSentence(true) }, sentenceLoading ? "\u6362\u4E00\u53E5\u4E2D\u2026" : "\u6362\u4E00\u53E5")), revealed && /* @__PURE__ */ import_react5.default.createElement("button", { className: "dle-btn primary", type: "button", disabled: busy, onClick: () => submit(1) }, "\u4E0B\u4E00\u8BCD"))));
 }
 
 // src/client/WritePane.jsx

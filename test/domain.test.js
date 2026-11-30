@@ -9,6 +9,8 @@ import { createDay, dayItems, itemDone, syncCompleted } from '../lib/domain/day.
 import { pickDueWords, pickNewWords } from '../lib/domain/selection.js'
 import { JsonStore } from '../lib/adapters/json-store.js'
 import { applySettingsPatch } from '../lib/app/settings.js'
+import { buildState } from '../lib/app/view.js'
+import { ARTICLE_PROMPT_VERSION, SENTENCE_PROMPT_VERSION } from '../lib/adapters/prompts.js'
 
 test('the learning day rolls over at local 04:00', () => {
   assert.equal(dayKeyOf(new Date(2026, 0, 2, 3, 59)), '2026-01-01')
@@ -87,6 +89,40 @@ test('JsonStore.update serialises concurrent read-modify-write cycles', async ()
   } finally {
     await rm(dir, { recursive: true, force: true })
   }
+})
+
+test('buildState hides cached sentences and articles from older prompts', () => {
+  const day = createDay({
+    key: '2026-01-02',
+    newWords: ['abandon', 'brief'],
+    reviews: [],
+    items: {
+      abandon: { recognised: false, spelled: false, wrong: 0, recognitionOnly: false },
+      brief: { recognised: false, spelled: false, wrong: 0, recognitionOnly: false },
+    },
+  })
+  day.article = {
+    title: 'old',
+    text: 'old story',
+    translation: '旧故事',
+    promptVersion: ARTICLE_PROMPT_VERSION - 1,
+  }
+  const state = buildState({
+    settings: {},
+    day,
+    bank: fakeBank(),
+    progress: {},
+    sentences: {
+      abandon: { s: 'current', t: '当前', promptVersion: SENTENCE_PROMPT_VERSION },
+      brief: { s: 'stale', t: '过期' },
+    },
+    streaks: { current: 0, todayDone: false },
+    model: { ready: false },
+    now: Date.parse('2026-01-02T00:00:00Z'),
+  })
+  assert.equal(state.today.entries[0].sentence.s, 'current')
+  assert.equal(state.today.entries[1].sentence, null)
+  assert.equal(state.today.article, null)
 })
 
 test('settings validation rejects unknown choices and clamps retention', () => {

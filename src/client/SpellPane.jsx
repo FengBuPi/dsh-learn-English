@@ -36,29 +36,41 @@ export function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, set
     }
   }, [word, setDraft])
 
+  const loadSentence = useCallback(
+    (force = false) => {
+      if (!word) return () => {}
+      let alive = true
+      setSentenceLoading(true)
+      api('/sentence', { word, force })
+        .then(result => {
+          if (alive) setSentence(result.sentence)
+        })
+        .catch(error => {
+          if (alive) onToast(error.message, true)
+        })
+        .finally(() => {
+          if (alive) setSentenceLoading(false)
+        })
+      return () => {
+        alive = false
+      }
+    },
+    [word, onToast],
+  )
+
   useEffect(() => {
     if (!word) return
+    // A request for the previous word must not leave the next word stuck in a
+    // loading state, so reset it before checking this word's cache.
+    setSentence(null)
+    setSentenceLoading(false)
     const cached = state.today.entries.find(entry => entry.w === word)?.sentence
     if (cached) {
       setSentence(cached)
       return
     }
-    let alive = true
-    setSentenceLoading(true)
-    api('/sentence', { word })
-      .then(result => {
-        if (alive) setSentence(result.sentence)
-      })
-      .catch(error => {
-        if (alive) onToast(error.message, true)
-      })
-      .finally(() => {
-        if (alive) setSentenceLoading(false)
-      })
-    return () => {
-      alive = false
-    }
-  }, [word, state.today.entries, onToast])
+    return loadSentence(false)
+  }, [word, state.today.entries, loadSentence])
 
   const finish = useCallback(
     async rating => {
@@ -211,6 +223,11 @@ export function SpellPane({ state, draft, setDraft, onGraded, onToast, busy, set
               <button className="dle-btn" type="button" disabled={busy || hint >= 3} onClick={nextHint}>
                 提示 {hint}/3
               </button>
+              {sentence && (
+                <button className="dle-btn" type="button" disabled={busy || sentenceLoading} onClick={() => loadSentence(true)}>
+                  {sentenceLoading ? '换一句中…' : '换一句'}
+                </button>
+              )}
             </>
           )}
           {revealed && (
