@@ -44,4 +44,4 @@ Host code is plain ESM (`index.js`, `lib/`), no build step. The client bundle is
 
 ## License · 许可
 
-MIT. Word data from [ECDICT](https://github.com/skywind3000/ECDICT) (MIT); FSRS scheduling from [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT). See `THIRD-PARTY-NOTICES.md`.
+MIT. Word data from [ECDICT](https://github.com/skywind3000/ECDICT) (MIT); FSRS-6 scheduling ported from [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT). See `THIRD-PARTY-NOTICES.md`.

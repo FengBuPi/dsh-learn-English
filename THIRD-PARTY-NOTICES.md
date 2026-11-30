@@ -15,11 +15,13 @@ This package embeds work from the following projects.
 - Source: https://github.com/open-spaced-repetition/ts-fsrs
 - Version: 5.2.0
 - License: MIT (see `vendor/ts-fsrs.LICENSE`)
-- Used as: `vendor/ts-fsrs.cjs`, the unmodified UMD build, loaded by `lib/fsrs.js`.
+- Used as: the long-term-scheduler path of `src/fsrs/` is ported into `lib/fsrs.js`
+  as readable JavaScript. No compiled bundle is vendored; the formulas, constants
+  and branch behaviour are kept identical to upstream 5.2.0.
 
 ## Anki — FSRS parameters
 
 - Source: https://github.com/ankitects/anki
 - License: AGPL-3.0 (algorithm literature; no Anki code is copied)
 - Used as: the FSRS model (difficulty/stability/retrievability) and its published default
-  parameters, via ts-fsrs.
+  parameters, ported into `lib/fsrs.js` via ts-fsrs.

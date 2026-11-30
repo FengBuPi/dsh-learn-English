@@ -55,11 +55,16 @@ var CSS = `
 .dle-root {
   height: 100%;
   overflow: auto;
+  display: flex;
+  flex-direction: column;
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
   font-family: -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue", system-ui, sans-serif;
 }
-.dle-inner { max-width: 780px; margin: 0 auto; padding: 34px 28px 72px; }
+.dle-inner {
+  width: 100%; max-width: 960px; margin: 0 auto; padding: 34px 32px 56px;
+  box-sizing: border-box; flex: 1 0 auto; display: flex; flex-direction: column;
+}
 .dle-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .dle-brand { display: flex; align-items: center; gap: 12px; }
 .dle-logo {
@@ -104,46 +109,51 @@ var CSS = `
   border-radius: 2px; background: var(--dsw-alias-brand-primary);
 }
 .dle-tab small { font-size: 11px; font-weight: 500; color: var(--dsw-alias-label-secondary); }
-.dle-body { padding-top: 26px; }
+.dle-body { flex: 1 0 auto; display: flex; flex-direction: column; padding-top: 24px; padding-bottom: 100px; }
+.dle-body > * { width: 100%; margin-block: auto; }
 .dle-card {
   background: var(--dsw-alias-bg-layer-1);
   border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 16px;
-  padding: 28px;
+  border-radius: 20px;
+  padding: 34px;
 }
-.dle-word-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 44px 28px 30px; }
-.dle-word { font-size: 44px; font-weight: 600; letter-spacing: .01em; line-height: 1.1; }
+.dle-word-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  min-height: 400px; padding: 64px 44px 56px;
+}
+.dle-word { font-size: 64px; font-weight: 600; letter-spacing: .01em; line-height: 1.1; max-width: 100%; overflow-wrap: break-word; }
 .dle-phonetic {
-  margin-top: 12px; display: inline-flex; align-items: center; gap: 8px;
-  font-size: 14px; color: var(--dsw-alias-label-secondary); font-variant-numeric: tabular-nums;
+  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 15px; color: var(--dsw-alias-label-secondary); font-variant-numeric: tabular-nums;
 }
 .dle-speaking { color: var(--dsw-alias-brand-primary); background: transparent; border: 0; padding: 2px; cursor: pointer; display: inline-grid; place-items: center; border-radius: 6px; }
 .dle-speaking:hover { background: var(--dsw-alias-bg-layer-2); }
 .dle-meaning {
-  margin-top: 22px; max-width: 520px; font-size: 14px; line-height: 1.75;
+  margin-top: 26px; max-width: 600px; font-size: 16px; line-height: 1.8;
   color: var(--dsw-alias-label-primary); white-space: pre-line;
 }
 .dle-meaning.masked { color: var(--dsw-alias-label-secondary); }
-.dle-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+.dle-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
 .dle-btn {
-  height: 32px; padding: 0 15px; border-radius: 9px; font-size: 13px; font-weight: 550;
+  height: 36px; padding: 0 18px; border-radius: 10px; font-size: 14px; font-weight: 550;
   border: 1px solid var(--dsw-alias-border-l1); background: var(--dsw-alias-bg-layer-1);
   color: var(--dsw-alias-label-primary); cursor: pointer;
   transition: background .15s ease, border-color .15s ease, opacity .15s ease;
 }
 .dle-btn:hover { background: var(--dsw-alias-bg-layer-2); }
-.dle-btn.primary { background: var(--dsw-alias-brand-primary); border-color: transparent; color: #fff; }
+.dle-btn.primary { background: var(--dsw-alias-brand-primary); border-color: transparent; color: var(--dsw-alias-label-primary-inverted, var(--dsw-alias-bg-base)); }
 .dle-btn.primary:hover { opacity: .92; }
+.dle-btn.primary .dle-kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
 .dle-btn.quiet { background: transparent; border-color: transparent; color: var(--dsw-alias-label-secondary); }
 .dle-btn.quiet:hover { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-bg-layer-2); }
 .dle-btn:disabled { opacity: .45; cursor: not-allowed; }
 .dle-empty { text-align: center; padding: 56px 20px; color: var(--dsw-alias-label-secondary); font-size: 13px; line-height: 1.9; }
-.dle-sentence { font-size: 21px; line-height: 1.95; letter-spacing: .002em; }
+.dle-sentence { font-size: 26px; line-height: 2; letter-spacing: .002em; }
 .dle-blank {
   display: inline-block; vertical-align: baseline; min-width: 3ch;
   margin: 0 2px; padding: 0 6px 2px;
   background: transparent; border: 0; border-bottom: 2px solid var(--dsw-alias-brand-primary);
-  color: var(--dsw-alias-label-primary); font: inherit; text-align: center; outline: none;
+  color: var(--dsw-alias-label-primary); font: inherit; line-height: 1.25; text-align: center; outline: none;
 }
 .dle-blank:focus { background: var(--dsw-alias-bg-layer-2); border-radius: 5px 5px 0 0; }
 .dle-blank[data-state="ok"] { color: var(--dsw-alias-state-success-primary); border-bottom-color: var(--dsw-alias-state-success-primary); }
@@ -153,8 +163,8 @@ var CSS = `
 .dle-feedback.ok { color: var(--dsw-alias-state-success-primary); }
 .dle-feedback.bad { color: var(--dsw-alias-state-error-primary); }
 .dle-taskbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 12px; color: var(--dsw-alias-label-secondary); }
-.dle-article-title { font-size: 22px; font-weight: 600; margin: 0 0 18px; }
-.dle-article-text { font-size: 16px; line-height: 1.95; white-space: pre-wrap; }
+.dle-article-title { font-size: 26px; font-weight: 600; margin: 0 0 20px; }
+.dle-article-text { font-size: 17px; line-height: 1.95; white-space: pre-wrap; }
 .dle-article-text p { margin: 0 0 14px; }
 .dle-wordmark {
   border: 0; background: transparent; padding: 0; margin: 0; font: inherit;

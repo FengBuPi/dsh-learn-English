@@ -30,4 +30,4 @@ DSH 里的每日单词工作台：一侧是词单，一侧是语境。
 
 ## License
 
-MIT。词库来自 [ECDICT](https://github.com/skywind3000/ECDICT)（MIT），FSRS 调度来自 [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)（MIT），详见 `THIRD-PARTY-NOTICES.md`。
+MIT。词库来自 [ECDICT](https://github.com/skywind3000/ECDICT)（MIT），FSRS-6 调度移植自 [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)（MIT），详见 `THIRD-PARTY-NOTICES.md`。
