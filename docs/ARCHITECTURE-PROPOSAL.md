@@ -2,7 +2,7 @@
 
 > 提案日期：2026-11-30  
 > 代码基线：`6314bcb` + 未提交工作区（FSRS 源码移植、客户端样式、文档更新）  
-> 状态：P0–P2 已实施；实施记录见 §10，正文保留原始方案
+> 状态：P0–P2 已实施，P3 进行中；实施记录见 §10，正文保留原始方案
 
 ## 0. 结论
 
@@ -715,8 +715,11 @@ P0 阶段如果还没提交 lockfile，CI 先只跑 `npm test`（以及 `npm ci`
 - **P0** `a0fe951`：FSRS 144 组 golden fixture、known 复习重新排期、attemptId 幂等、article 按日归属、Origin/Content-Type/body/export 防护、store 写盘顺序，以及客户端 `submittingRef`。
 - **P1** `9f15b56`：`lib/api.js` 从 589 行降到 93 行；拆出 `domain/{time,day,selection,fsrs,schedule}`、`app/{learning,generation,settings,view,generate}`、`adapters/{json-store,bank,llm}`、`http/router`；`lib/store.js`/`lib/words.js` 保留兼容 shim。
 - **P2** `5001c2a`：`src/client/index.jsx` 从 1065 行降到 51 行；拆出 `App`、`useLearning`、`ReadPane`/`SpellPane`/`WritePane`、`SettingsSheet`、`WrongBook`、`spell` 纯函数、`Modal`、`ErrorBoundary`、`api`、`speech` 与 `styles.css`；新增 04:00 换日与重新可见刷新；构建脚本增加 `.css=text`。
-- **验证**：`npm run check` 通过；25 个测试全绿；`client.js` 59.3 KiB 且可复现。
-- **仍未做**：`JsonStore.batch`/journal 崩溃恢复，day+progress 仍非单事务；P3 的缓存版本、备份导入、i18n、无障碍与统计摘要。`state()` 仍有现有句子缓存的整文件读取。
+- **P3（进行中）**：
+  - `b889199`：`JsonStore.batch` + `.journal.json` 崩溃恢复；day 与 progress 改为同一批量提交；生成缓存改为 `update` 读改写；新增 5 个存储测试。
+  - `0f8d4a7`：`lib/adapters/prompts.js` 的 `SENTENCE_PROMPT_VERSION`/`ARTICLE_PROMPT_VERSION`；旧缓存不再直接命中，按需重生成；拼写页增加「换一句」；新增生成缓存与 `buildState` 过滤测试。
+- **验证**：`npm run check` 通过；33 个测试全绿；`client.js` 59.9 KiB 且可复现。
+- **仍未做**：P3 的备份导入、i18n、无障碍与统计摘要；`state()` 仍有现有句子缓存的整文件读取；`/export` 只校验路径，未处理 symlink；`progress.json` 仍全量重写。
 
 ## 附：一句话版本
 
